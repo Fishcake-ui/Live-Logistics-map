@@ -1,48 +1,61 @@
 # Live Logistics Map
 
-A simple Leaflet-based map that allows drawing routes and tagging them. The page also shows logistics, supply chain, and port news headlines from up to fifteen reliable RSS sources, refreshing every six hours.
+> Part of the portfolio of **Abdulazeem Shaikh** · [Portfolio & CV](https://lscmdigital.org/about/) · [LSCM Digital](https://lscmdigital.org) · [All projects](https://github.com/Fishcake-ui)
 
-## Usage
+**Current live version:** [lscmdigital.org/live-logistics](https://lscmdigital.org/live-logistics/)  
+**Stack:** HTML, JavaScript, Leaflet 1.9, Leaflet.draw, Leaflet.heat, compromise (NLP), OpenStreetMap Nominatim, Electron
 
-Open `index.html` in a web browser. Use the polyline tool to draw routes. When a route is created, you'll be prompted to enter tags. Tags are stored with the line and shown in a popup.
+The first prototype (August 2025) of the live logistics map that now runs on [LSCM Digital](https://lscmdigital.org). It pulls logistics, supply chain and port headlines from trade press RSS feeds, extracts the places each story mentions, geocodes them and pins the stories on a world map. You can also draw and tag routes on the map.
 
+## Features
 
+- **News on the map:** headlines from up to 15 trade press RSS feeds (The Loadstar, Port Technology, Maritime Executive, FreightWaves, gCaptain, Journal of Commerce and others), filtered to logistics, supply chain, port and terminal stories, refreshed every six hours.
+- **Automatic geocoding:** place names are pulled from each headline with the compromise NLP library and geocoded with OpenStreetMap Nominatim, keeping the most probable match.
+- **Filters:** narrow the stories by country and by time window (last day, month or year).
+- **Map themes:** light, dark, satellite, and a heat map of story density.
+- **Route drawing:** draw polylines and tag them (for example a lane or a carrier); tags show in a popup.
+- **Desktop app:** an Electron wrapper packages the map as a Windows `.exe`.
 
-Hover over the animated logo in the top-left corner to play its breaking-news animation.
+## Run it
 
-## Building a Windows executable
+Open `index.html` in a browser. Click a headline in the news panel to fly to its marker.
 
-An Electron wrapper lets the map run as a Windows `.exe` that can fetch online tiles and RSS feeds.
+## Build the Windows app
 
-1. Install dependencies (requires internet access):
+```bash
+npm install
+npm start        # run in development
+npm run build    # build the Windows installer into dist/
+```
 
-   ```bash
-   npm install
-   ```
+If Electron cannot be installed, [Nativefier](https://github.com/nativefier/nativefier) is an alternative:
 
-2. Create the installer:
+```bash
+npm install -g nativefier
+nativefier --name "Live Logistics Map" --platform windows index.html
+```
 
+## Repository layout
 
+```
+index.html     page layout, news panel and filter controls
+script.js      map, route drawing, RSS ingestion, geocoding, filters and themes
+main.js        Electron entry point
+package.json   Electron and electron-builder configuration
+```
 
-   The generated files appear in the `dist/` folder. Use `npm start` for development.
+## From prototype to production
 
-### Alternative packaging with Nativefier
-
-If installing Electron dependencies is not possible, you can wrap the web app into a Windows executable using [Nativefier](https://github.com/nativefier/nativefier).
-
-1. Install Nativefier:
-
-   ```bash
-   npm install -g nativefier
-   ```
-
-2. Generate the `.exe` directly from `index.html`:
-
-   ```bash
-   nativefier --name "Live Logistics Map" --platform windows index.html
-   ```
-
-   The resulting folder will contain a portable executable that opens the map with full internet access.
+The version on [lscmdigital.org](https://lscmdigital.org/live-logistics/) replaces this browser-side prototype with scheduled serverless ingestion: feeds are fetched, deduplicated and classified twice a day, with automatic marker clustering and no paid APIs.
 
 ## Credits
 
+Map data © OpenStreetMap contributors; dark tiles © CARTO; satellite tiles © Esri. Headlines link to their original publishers.
+
+## About the author
+
+**Abdulazeem Shaikh**, Logistics Systems Developer and Student Researcher. BBA Logistics and Supply Chain Management, Symbiosis Skills and Professional University, Pune (2025 to 2028). Founder of [LSCM Digital](https://lscmdigital.org). Lean Six Sigma Master Black Belt.
+
+- Portfolio and CV: [lscmdigital.org/about](https://lscmdigital.org/about/)
+- LinkedIn: [abdulazeem-shaikh](https://www.linkedin.com/in/abdulazeem-shaikh)
+- Email: abdulazeem.shaikh@lscmdigital.org
